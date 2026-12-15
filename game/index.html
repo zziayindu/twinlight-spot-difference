@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>TWINLIGHT ATELIER</h1>
+        <p>Two paintings. A handful of quiet lies. Find every one.</p>
+      </div>
+    </div>
+    <section id="hud" aria-label="Game status">
+      <div class="stat hero-stat"><label>REMAINING</label><strong id="remainCount">8</strong></div>
+      <div class="stat"><label>FOUND</label><strong id="foundCount">0 / 8</strong></div>
+      <div class="stat"><label>TIME</label><strong id="clock">00:00</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>MISSES</label><strong id="misses">0</strong></div>
+      <div class="stat"><label>HINTS</label><strong id="hints">3</strong></div>
+    </section>
+  </header>
+
+  <section id="sceneHead">
+    <div>
+      <h2 id="sceneName">Harbour Dawn</h2>
+      <p id="sceneSub">Fishing boats, first light, and a lighthouse keeping secrets.</p>
+    </div>
+    <div id="progressWrap" aria-label="Progress">
+      <div id="progressBar"><span id="progressFill"></span></div>
+      <div id="dots"></div>
+    </div>
+    <p id="message" role="status">Click a difference in either painting — or steer the brass ring with the arrow keys and press Enter.</p>
+  </section>
+
+  <section id="boards">
+    <figure class="board">
+      <figcaption><span class="tag original">ORIGINAL</span><span class="board-note">the painting as it was</span></figcaption>
+      <div class="canvasWrap"><canvas id="leftCanvas" width="800" height="600"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="board">
+      <figcaption><span class="tag twin">THE TWIN</span><span class="board-note">nearly the same — nearly</span></figcaption>
+      <div class="canvasWrap"><canvas id="rightCanvas" width="800" height="600"></canvas></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="overlayCard">
+        <p class="overlayKicker" id="overlayKicker">PAINTING RESTORED</p>
+        <h3 id="overlayTitle">Every lie found.</h3>
+        <p id="overlayBody"></p>
+        <div class="overlayStars" id="overlayStars">★★★</div>
+        <div class="overlayButtons">
+          <button id="overlayNext" type="button">Next painting →</button>
+          <button id="overlayAgain" type="button">Play it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <nav id="levelTabs" aria-label="Paintings"></nav>
+    <div class="buttonRow">
+      <button id="hintBtn" type="button">◎ Hint <kbd>H</kbd></button>
+      <button id="pauseBtn" type="button">❚❚ Pause <kbd>P</kbd></button>
+      <button id="restartBtn" type="button">↺ Restart <kbd>R</kbd></button>
+      <button id="soundBtn" type="button">♪ Sound <kbd>M</kbd></button>
+    </div>
+  </footer>
+  <p id="keys">Mouse: click either painting &nbsp;·&nbsp; Keyboard: ← ↑ ↓ → move the brass ring, <kbd>Enter</kbd> mark, <kbd>1</kbd>–<kbd>6</kbd> choose painting, <kbd>H</kbd> hint, <kbd>P</kbd> pause &nbsp;·&nbsp; A wrong mark costs 25 points. A hint costs 50.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
